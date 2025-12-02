@@ -1,7 +1,7 @@
 import os
 import sys
 import time
-from typing import List, Optional
+from typing import List, Optional, Union
 
 from src.models.foodimal import Rarity
 
@@ -57,14 +57,14 @@ class Display:
         print()
     
     @staticmethod
-    def print_center(text: str, width: int = None):
-        w = width or Display.TERMINAL_WIDTH
+    def print_center(text: str, width: Optional[int] = None):
+        w = width if width is not None else Display.TERMINAL_WIDTH
         print(text.center(w))
     
     @staticmethod
-    def print_line(char: str = "═", length: int = None):
-        l = length or Display.TERMINAL_WIDTH
-        print(char * l)
+    def print_line(char: str = "═", length: Optional[int] = None):
+        line_len = length if length is not None else Display.TERMINAL_WIDTH
+        print(char * line_len)
     
     @staticmethod
     def print_box(lines: List[str], title: str = "", color: str = Colors.CYAN):

@@ -1,26 +1,16 @@
-#!/usr/bin/env python3
-"""
-FOODIMALS GUESSING GAME
-=======================
-A $200 million-level game where food meets animals!
 
-Built with scalability, modularity, and addictive gameplay in mind.
-Designed for millions of users worldwide.
-
-Copyright 2024 - Foodimals Inc.
-"""
 
 import sys
 import time
 from typing import Optional
 
+from src.data.foodimals_db import get_all_foodimals, get_foodimals_by_rarity
 from src.models.foodimal import Difficulty, Rarity
 from src.models.player import Player
 from src.services.database_service import db_service
-from src.services.game_service import game_service, GameService
-from src.data.foodimals_db import get_all_foodimals, get_foodimals_by_rarity
-from src.ui.display import Display, Colors, display
-from src.ui.animations import Animations, animations
+from src.services.game_service import game_service
+from src.ui.animations import animations
+from src.ui.display import Colors, display
 
 
 class FoodimalsGame:
@@ -133,6 +123,7 @@ class FoodimalsGame:
     def main_menu(self):
         display.clear()
         
+        assert self.current_player is not None
         player = self.current_player
         
         print(f"\n{Colors.CYAN}Welcome, {Colors.BOLD}{player.username}{Colors.RESET}!")
@@ -182,6 +173,7 @@ class FoodimalsGame:
     def play_game(self):
         display.clear()
         
+        assert self.current_player is not None
         available = game_service.get_available_difficulties(self.current_player)
         
         display.print_box([
@@ -216,6 +208,7 @@ class FoodimalsGame:
         self.start_game_session(selected_diff)
     
     def daily_challenge(self):
+        assert self.current_player is not None
         if not self.current_player.can_play_daily_challenge():
             display.print_warning("You've already completed today's Daily Challenge!")
             display.print_info(f"Come back tomorrow! Current streak: {self.current_player.daily_challenge_streak}")
@@ -231,6 +224,7 @@ class FoodimalsGame:
     def start_game_session(self, difficulty: Difficulty, is_daily: bool = False):
         display.clear()
         
+        assert self.current_player is not None
         print(f"\n{Colors.CYAN}Starting {'Daily Challenge' if is_daily else difficulty.value} game...{Colors.RESET}\n")
         animations.countdown(3)
         
@@ -324,6 +318,7 @@ class FoodimalsGame:
         
         display.clear()
         
+        assert self.current_player is not None
         is_perfect = results.get('is_perfect', False)
         animations.game_over_screen(is_perfect, results['score'])
         
@@ -347,12 +342,14 @@ class FoodimalsGame:
     
     def show_profile(self):
         display.clear()
+        assert self.current_player is not None
         print(self.current_player.display_profile())
         display.press_enter()
     
     def show_collection(self):
         display.clear()
         
+        assert self.current_player is not None
         player = self.current_player
         all_foodimals = get_all_foodimals()
         collected = player.collected_foodimals
@@ -380,6 +377,7 @@ class FoodimalsGame:
     def show_leaderboards(self):
         display.clear()
         
+        assert self.current_player is not None
         display.print_box(["Global Rankings"], title="🏆 Leaderboards 🏆", color=Colors.YELLOW)
         
         print(f"\n{Colors.CYAN}━━━ High Scores ━━━{Colors.RESET}")
@@ -413,6 +411,7 @@ class FoodimalsGame:
     def show_shop(self):
         display.clear()
         
+        assert self.current_player is not None
         player = self.current_player
         
         display.print_box([
@@ -437,7 +436,7 @@ class FoodimalsGame:
             print(f"  [{i}] {color}{f.name}{Colors.RESET} - {f.unlock_cost} coins [{affordable}]")
             print(f"      {Colors.DIM}{f.rarity.value} | {f.difficulty.value}{Colors.RESET}")
         
-        print(f"\n  [0] Back to Menu")
+        print("\n  [0] Back to Menu")
         
         choice = display.get_choice(len(locked[:10]))
         
@@ -461,6 +460,7 @@ class FoodimalsGame:
     def show_achievements(self):
         display.clear()
         
+        assert self.current_player is not None
         player = self.current_player
         
         display.print_box([
@@ -533,6 +533,7 @@ class FoodimalsGame:
         display.press_enter()
     
     def logout(self):
+        assert self.current_player is not None
         if not self.current_player.username.startswith("Guest_"):
             db_service.save_player(self.current_player)
             display.print_success("Progress saved!")
