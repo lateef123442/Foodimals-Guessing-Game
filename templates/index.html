@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodimals - Where Food Meets Animals!</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div id="auth-screen" class="screen active">
+            <div class="logo-container">
+                <h1 class="logo">🍕🐊 FOODIMALS 🐻🍔</h1>
+                <p class="tagline">Where Food Meets Animals!</p>
+            </div>
+            
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <input type="text" id="login-username" placeholder="Username" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+                <form id="register-form" class="auth-form">
+                    <input type="text" id="register-username" placeholder="Choose username" required>
+                    <input type="password" id="register-password" placeholder="Choose password" required>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                
+                <div class="divider"><span>or</span></div>
+                
+                <button id="guest-btn" class="btn btn-secondary">Play as Guest</button>
+            </div>
+            
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+        
+        <div id="menu-screen" class="screen">
+            <header class="game-header">
+                <div class="player-info">
+                    <span class="player-name" id="player-name"></span>
+                    <span class="player-rank" id="player-rank"></span>
+                </div>
+                <div class="player-stats">
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-label">Level</span>
+                        <span class="stat-value" id="player-level"></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">💰</span>
+                        <span class="stat-label">Coins</span>
+                        <span class="stat-value" id="player-coins"></span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-small">Logout</button>
+            </header>
+            
+            <div class="xp-bar-container">
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill"></div>
+                </div>
+                <span class="xp-text" id="xp-text"></span>
+            </div>
+            
+            <div id="daily-banner" class="daily-banner hidden">
+                <span>⚡ Daily Challenge Available!</span>
+                <span class="streak-badge" id="streak-badge"></span>
+            </div>
+            
+            <div class="menu-grid">
+                <button class="menu-btn play-btn" id="play-btn">
+                    <span class="menu-icon">🎮</span>
+                    <span class="menu-text">Play Game</span>
+                </button>
+                <button class="menu-btn daily-btn" id="daily-btn">
+                    <span class="menu-icon">⚡</span>
+                    <span class="menu-text">Daily Challenge</span>
+                </button>
+                <button class="menu-btn" id="collection-btn">
+                    <span class="menu-icon">🐾</span>
+                    <span class="menu-text">Collection</span>
+                </button>
+                <button class="menu-btn" id="leaderboard-btn">
+                    <span class="menu-icon">🏆</span>
+                    <span class="menu-text">Leaderboards</span>
+                </button>
+                <button class="menu-btn" id="shop-btn">
+                    <span class="menu-icon">🛒</span>
+                    <span class="menu-text">Shop</span>
+                </button>
+                <button class="menu-btn" id="achievements-btn">
+                    <span class="menu-icon">🎖️</span>
+                    <span class="menu-text">Achievements</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="difficulty-screen" class="screen">
+            <button class="back-btn" data-back="menu">← Back</button>
+            <h2>Select Difficulty</h2>
+            <div class="difficulty-grid" id="difficulty-grid">
+                <button class="difficulty-btn easy" data-diff="Easy" data-level="1">
+                    <span class="diff-name">Easy</span>
+                    <span class="diff-unlock">Level 1+</span>
+                </button>
+                <button class="difficulty-btn medium" data-diff="Medium" data-level="5">
+                    <span class="diff-name">Medium</span>
+                    <span class="diff-unlock">Level 5+</span>
+                </button>
+                <button class="difficulty-btn hard" data-diff="Hard" data-level="10">
+                    <span class="diff-name">Hard</span>
+                    <span class="diff-unlock">Level 10+</span>
+                </button>
+                <button class="difficulty-btn legendary" data-diff="Legendary" data-level="20">
+                    <span class="diff-name">Legendary</span>
+                    <span class="diff-unlock">Level 20+</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="screen">
+            <div class="game-header-bar">
+                <span class="round-info" id="round-info">Round 1/5</span>
+                <span class="score-info" id="score-info">Score: 0</span>
+            </div>
+            
+            <div class="game-card">
+                <div class="foodimal-badge">
+                    <span class="rarity-badge" id="rarity-badge">Common</span>
+                    <span class="difficulty-badge" id="difficulty-badge">Easy</span>
+                </div>
+                
+                <h3>🐾 Guess the Foodimal! 🐾</h3>
+                
+                <p class="description" id="foodimal-description"></p>
+                
+                <div class="scrambled-container">
+                    <span class="label">Scrambled Letters:</span>
+                    <span class="scrambled" id="scrambled-name"></span>
+                </div>
+                
+                <div class="hints-container" id="hints-container"></div>
+                
+                <div class="guess-container">
+                    <input type="text" id="guess-input" placeholder="Type your guess..." autocomplete="off">
+                    <button id="guess-btn" class="btn btn-primary">Guess!</button>
+                </div>
+                
+                <div class="game-actions">
+                    <button id="hint-btn" class="btn btn-hint">💡 Hint (<span id="hints-left">3</span>)</button>
+                    <button id="skip-btn" class="btn btn-skip">Skip →</button>
+                </div>
+                
+                <div class="attempts-info">
+                    <span id="attempts-left">5 attempts remaining</span>
+                </div>
+                
+                <p id="guess-feedback" class="feedback"></p>
+            </div>
+        </div>
+        
+        <div id="result-screen" class="screen">
+            <div class="result-card" id="result-card">
+                <div class="result-icon" id="result-icon">🎉</div>
+                <h2 id="result-title">Correct!</h2>
+                <p class="result-answer" id="result-answer"></p>
+                <p class="result-fact" id="result-fact"></p>
+                
+                <div class="result-rewards" id="result-rewards">
+                    <span class="reward xp-reward">+<span id="reward-xp">0</span> XP</span>
+                    <span class="reward coin-reward">+<span id="reward-coins">0</span> Coins</span>
+                </div>
+                
+                <button id="next-round-btn" class="btn btn-primary">Next Round →</button>
+                <button id="end-game-btn" class="btn btn-secondary hidden">See Results</button>
+            </div>
+        </div>
+        
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-card">
+                <h2 id="gameover-title">🏆 Game Complete!</h2>
+                
+                <div class="final-score" id="final-score">0</div>
+                <p class="score-label">Final Score</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-num" id="correct-count">0</span>
+                        <span class="stat-text">Correct</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="total-count">0</span>
+                        <span class="stat-text">Total</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="xp-earned">0</span>
+                        <span class="stat-text">XP Earned</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="coins-earned">0</span>
+                        <span class="stat-text">Coins</span>
+                    </div>
+                </div>
+                
+                <div id="level-up-msg" class="level-up hidden">
+                    🌟 Level Up! You're now Level <span id="new-level">2</span>! 🌟
+                </div>
+                
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                <button id="back-to-menu-btn" class="btn btn-secondary">Back to Menu</button>
+            </div>
+        </div>
+        
+        <div id="collection-screen" class="screen">
+            <button class="back-btn" data-back="menu">← Back</button>
+            <h2>🐾 My Collection</h2>
+            <p class="collection-progress" id="collection-progress">0 / 60 Collected</p>
+            <div class="collection-grid" id="collection-grid"></div>
+        </div>
+        
+        <div id="leaderboard-screen" class="screen">
+            <button class="back-btn" data-back="menu">← Back</button>
+            <h2>🏆 Leaderboards</h2>
+            
+            <div class="leaderboard-tabs">
+                <button class="lb-tab active" data-lb="high_scores">High Scores</button>
+                <button class="lb-tab" data-lb="xp_scores">Total XP</button>
+            </div>
+            
+            <div class="leaderboard-list" id="leaderboard-list"></div>
+        </div>
+        
+        <div id="shop-screen" class="screen">
+            <button class="back-btn" data-back="menu">← Back</button>
+            <h2>🛒 Foodimal Shop</h2>
+            <p class="shop-coins">Your Coins: <span id="shop-coins">0</span> 💰</p>
+            <div class="shop-grid" id="shop-grid"></div>
+        </div>
+        
+        <div id="achievements-screen" class="screen">
+            <button class="back-btn" data-back="menu">← Back</button>
+            <h2>🎖️ Achievements</h2>
+            <p class="achievement-progress" id="achievement-progress">0 / 12 Unlocked</p>
+            <div class="achievements-list" id="achievements-list"></div>
+        </div>
+    </div>
+    
+    <script src="/static/js/game.js"></script>
+</body>
+</html>

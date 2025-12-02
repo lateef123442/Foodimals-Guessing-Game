@@ -10,8 +10,16 @@ channel = "stable-23_05"
 language = "python3"
 
 [[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
 localPort = 5900
 externalPort = 80
+
+[[ports]]
+localPort = 44583
+externalPort = 3000
 
 [agent]
 expertMode = true
@@ -32,9 +40,10 @@ args = "Foodimals Game"
 name = "Foodimals Game"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python main.py"
-
-[workflows.workflow.metadata]
-outputType = "console"
+args = "python app.py"
+waitForPort = 5000
